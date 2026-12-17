@@ -251,7 +251,7 @@ const CAREER_TRACKER_DATA = [
           { id: 'pw-fixtures',       name: 'Fixtures' },
           { id: 'pw-parametrizacao', name: 'Parametrização' },
           { id: 'pw-logs',           name: 'Logs' },
-          { id: 'tau-playwright',    name: 'TAU Playwright path' }
+          { id: 'tau-playwright',    name: 'TAU Playwright path', done: true }
         ]
       },
       {
@@ -332,16 +332,33 @@ const CAREER_TRACKER_DATA = [
     ]
   },
   {
-    id: 'p2', icon: '🟠', status: 'planned',  eyebrow: 'Prioridade 2 · Fev → Mai 2027 · Fase 5', title: 'Diferenciação',
+    id: 'p2', icon: '🟠', status: 'planned',  eyebrow: 'Prioridade 2 · Fev → Jul 2027 · Fase 5', title: 'Diferenciação',
     mindset: 'Quero destacar-me dos outros candidatos.',
-    goal: 'Alargar o perfil: testes com Python, Katalon, performance, segurança, Azure DevOps e a primeira certificação GitHub.',
+    goal: 'Depois do CS50P, passar para JavaScript e TypeScript e usá-los com Playwright, e alargar o perfil com performance, SQL, segurança, Azure DevOps e a primeira certificação GitHub.',
     sections: [
       {
-        title: '🤖 Automação',
+        title: '🟨 JavaScript + TypeScript',
+        note: 'Só depois do CS50P: com a lógica assente em Python, a sintaxe nova aprende-se muito mais depressa. O curso do Jonas (71 h) é o JavaScript principal. O TypeScript aprende-se com o TypeScript Handbook e na parte de TS do curso de Playwright.',
         items: [
-          { id: 'tau-python',       name: 'TAU Python Testing path' },
-          { id: 'udemy-playwright', name: 'Playwright avançado (Udemy)' },
-          { id: 'cert-katalon',     name: 'Katalon Practitioner', stars: 4 }
+          { id: 'js-jonas',        name: 'Curso Udemy JavaScript (Jonas Schmedtmann)' },
+          { id: 'lang-javascript', name: 'JavaScript (variáveis, funções, arrays e objetos)' },
+          { id: 'js-async',        name: 'Promises e async/await' },
+          { id: 'lang-typescript', name: 'TypeScript (tipos e interfaces)' },
+          { id: 'ts-modules',      name: 'Node, npm e módulos' },
+          { id: 'ts-tsconfig',     name: 'Configuração (tsconfig)' }
+        ]
+      },
+      {
+        title: '🤖 Playwright com TypeScript',
+        note: 'Um repositório novo e pequeno, num site de prática (não é no PetClinic). Um só curso de Playwright (Rahul Shetty): ensina em JavaScript, acrescenta TypeScript e toca em BDD e CI.',
+        items: [
+          { id: 'pwts-setup',    name: 'Projeto e configuração' },
+          { id: 'pwts-locators', name: 'Locators e asserts' },
+          { id: 'pwts-pom',      name: 'POM e fixtures' },
+          { id: 'pwts-api',      name: 'Testes de API com Playwright' },
+          { id: 'pwts-ci',       name: 'Pipeline no GitHub Actions' },
+          { id: 'pwts-repo',     name: 'Repositório de portfolio em TypeScript' },
+          { id: 'udemy-playwright', name: 'Curso Udemy Playwright JS/TS (Rahul Shetty)' }
         ]
       },
       {
@@ -384,10 +401,9 @@ const CAREER_TRACKER_DATA = [
       },
       {
         title: '⚙️ CI/CD',
-        note: 'GitHub Actions já foi usado no PetClinic. Agora a teoria (TAU DevOps) e o Azure DevOps que as vagas pedem.',
+        note: 'GitHub Actions já foi usado no PetClinic. Agora o Azure DevOps que as vagas pedem.',
         items: [
           { id: 'cicd-github-actions', name: 'GitHub Actions (pipelines no PetClinic)', done: true },
-          { id: 'tau-devops',          name: 'TAU DevOps path' },
           { id: 'cicd-azure-devops',   name: 'Azure DevOps (Boards, Repos, Pipelines)' }
         ]
       },
@@ -396,6 +412,34 @@ const CAREER_TRACKER_DATA = [
         note: 'Teoria de GitHub para consolidar a prática. O Git do dia a dia está na Prioridade 1.',
         items: [
           { id: 'cert-gh-900', name: 'GitHub Foundations (GH-900)' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p3', icon: '🟢', status: 'future',  eyebrow: 'Prioridade 3 · Ago → Dez 2027 · Fase 6', title: 'Especialização',
+    mindset: 'Quero tornar-me um Automation QA mais completo.',
+    goal: 'Cypress e BDD sobre a base de TypeScript, Docker e DevOps a fundo (TAU DevOps e Jenkins), GitHub Actions certificado, Python como segunda stack de testes e, se fizer sentido, Katalon.',
+    sections: [
+      {
+        title: '🌲 Cypress',
+        note: 'Playwright e Cypress aparecem lado a lado nas vagas. Depois do TypeScript, o custo de aprender é baixo.',
+        items: [
+          { id: 'cy-basics',    name: 'Instalação e primeiros testes' },
+          { id: 'cy-selectors', name: 'Seletores, asserts e esperas' },
+          { id: 'auto-cypress', name: 'Testes E2E com Cypress' },
+          { id: 'cy-commands',  name: 'Custom commands e fixtures' },
+          { id: 'cy-ci',        name: 'Cypress em CI' }
+        ]
+      },
+      {
+        title: '🥒 BDD',
+        note: 'Gherkin serve Agile e QA manual. Só depois se automatizam os cenários. O curso de Playwright do Rahul já toca em Cucumber.',
+        items: [
+          { id: 'bdd-gherkin',    name: 'Gherkin (Given / When / Then)' },
+          { id: 'bdd-scenarios',  name: 'Escrever cenários a partir de user stories' },
+          { id: 'auto-bdd',       name: 'Automatizar cenários (Cucumber / playwright-bdd)' },
+          { id: 'bdd-reports',    name: 'Organização de features e relatórios' }
         ]
       },
       {
@@ -413,35 +457,27 @@ const CAREER_TRACKER_DATA = [
           { id: 'docker-ci',         name: 'Docker em pipelines de CI' },
           { id: 'docker-debug',      name: 'Debugging de containers' }
         ]
-      }
-    ]
-  },
-  {
-    id: 'p3', icon: '🟢', status: 'future',  eyebrow: 'Prioridade 3 · Jun → Dez 2027 · Fase 6', title: 'Especialização',
-    mindset: 'Quero tornar-me um Automation QA mais completo.',
-    goal: 'Jenkins e GitHub Actions a fundo, Python mais avançado e, se fizer sentido, a cloud Azure.',
-    sections: [
+      },
       {
         title: '⚙️ CI/CD avançado',
         items: [
+          { id: 'tau-devops',   name: 'TAU DevOps path' },
           { id: 'cicd-jenkins', name: 'Jenkins', hint: 'curso DevOps Fundamentals' },
           { id: 'cert-gh-200',  name: 'GitHub Actions (GH-200)' }
         ]
       },
       {
-        title: '🐍 Python avançado',
-        note: 'POO, estruturas de dados e algoritmos, úteis em entrevistas técnicas.',
+        title: '🐍 Testes com Python',
+        note: 'Python como segunda stack de automação, depois de dominares TypeScript.',
         items: [
-          { id: 'fcc-python', name: 'freeCodeCamp Python Certification' }
+          { id: 'tau-python', name: 'TAU Python Testing path' }
         ]
       },
       {
-        title: '☁️ Cloud',
+        title: '🧩 Katalon',
+        note: 'Opcional: é low-code e a certificação exige muito volume de trabalho. Só se as vagas o pedirem.',
         items: [
-          { id: 'cloud-concepts', name: 'Conceitos: IaaS, PaaS, SaaS' },
-          { id: 'cloud-azure',    name: 'Serviços Azure principais' },
-          { id: 'cloud-envs',     name: 'Ambientes de teste na cloud' },
-          { id: 'lp-cloud',       name: 'Azure Fundamentals (AZ-900)', hint: 'opcional' }
+          { id: 'cert-katalon', name: 'Katalon Practitioner', stars: 4, hint: 'opcional' }
         ]
       }
     ]
@@ -454,14 +490,6 @@ const CAREER_TRACKER_DATA = [
         title: '🚀 Automação Moderna',
         groups: [
           {
-            label: 'Cypress',
-            items: [
-              { id: 'auto-cypress', name: 'Testes E2E com Cypress' },
-              { id: 'cy-commands',  name: 'Custom commands e fixtures' },
-              { id: 'cy-ci',        name: 'Cypress em CI' }
-            ]
-          },
-          {
             label: 'Mobile',
             items: [
               { id: 'mob-manual',    name: 'Testes mobile manuais (Android / iOS)' },
@@ -473,18 +501,41 @@ const CAREER_TRACKER_DATA = [
           {
             label: 'Outros Frameworks',
             items: [
-              { id: 'auto-bdd',     name: 'BDD (Cucumber / Gherkin)' },
               { id: 'auto-robot',   name: 'Robot Framework', hint: 'opcional' }
             ]
           },
           {
             label: 'Linguagens',
             items: [
-              { id: 'lang-javascript', name: 'JavaScript', hint: 'pré-requisito para Cypress' },
               { id: 'lang-java',       name: 'Java', hint: 'comum em enterprise/banca' },
               { id: 'lang-csharp',     name: 'C#', hint: 'stack .NET' }
             ]
           }
+        ]
+      },
+
+      {
+        title: '☁️ Cloud',
+        note: 'Só se as vagas pedirem: o AZ-900 é opcional e o exame custa 76 €.',
+        items: [
+          { id: 'cloud-concepts', name: 'Conceitos: IaaS, PaaS, SaaS' },
+          { id: 'cloud-azure',    name: 'Serviços Azure principais' },
+          { id: 'cloud-envs',     name: 'Ambientes de teste na cloud' },
+          { id: 'lp-cloud',       name: 'Azure Fundamentals (AZ-900)', hint: 'opcional' }
+        ]
+      },
+      {
+        title: '🟨 JavaScript avançado',
+        note: 'Aprofundamento depois do curso do Jonas. A certificação exige centenas de horas, por isso fica para 2028.',
+        items: [
+          { id: 'fcc-javascript', name: 'freeCodeCamp JavaScript Certification' }
+        ]
+      },
+      {
+        title: '🐍 Python avançado',
+        note: 'POO, estruturas de dados e algoritmos, úteis em entrevistas técnicas. O CS50P já cobre o essencial.',
+        items: [
+          { id: 'fcc-python', name: 'freeCodeCamp Python Certification' }
         ]
       },
       {
@@ -729,14 +780,20 @@ const CERTIFICATIONS_DATA = [
         official: { url: 'https://university.atlassian.com', label: 'Atlassian University' } },
       { id: 'cert-confluence-fund', name: 'Confluence Fundamentals', when: 'Concluída · Mai 2026', cost: 'Grátis',
         credential: 'Badge Atlassian',
-        official: { url: 'https://university.atlassian.com', label: 'Atlassian University' } }
+        official: { url: 'https://university.atlassian.com', label: 'Atlassian University' } },
+      { id: 'cert-tau-playwright', name: 'TAU — Playwright Learning Path', short: 'TAU Playwright',
+        provider: 'Test Automation University (Applitools)', when: 'Concluída · Nov 2026',
+        cost: 'Grátis', priority: { tier: 1, label: '★★★ P1' },
+        credential: 'Certificado de conclusão por curso',
+        months: ['2026-11'],
+        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=playwright-path', label: 'Playwright path' } }
     ]
   },
   {
     id: 'em-preparacao', icon: '🎯', title: 'Em Curso', color: 'amber',
     items: [
       { id: 'cert-istqb', name: 'ISTQB Foundation Level (CTFL v4.0)', short: 'ISTQB CTFL',
-        provider: 'PSTQB · exame em português', when: 'Estudo: Nov → Dez 2026 · Exame: Dez 2026',
+        provider: 'PSTQB · exame em português', when: 'Estudo: Nov → Dez 2026 · Exame: Dez 2026 (plano B: início de Jan)',
         cost: '196,80 € (exame) + ~13 € (curso Udemy)', priority: { tier: 1, label: '★★★ P1' },
         credential: 'Certificação ISTQB oficial (sem validade)',
         months: ['2026-11', '2026-12'], milestone: { month: '2026-12', label: '🎯 exame' },
@@ -748,74 +805,55 @@ const CERTIFICATIONS_DATA = [
         cost: 'Grátis', priority: { tier: 1, label: '★★★ P1' },
         credential: 'Certificado gratuito CS50 (≥70% nos problem sets e no projeto final)',
         months: ['2026-11', '2026-12', '2027-01'], milestone: { month: '2027-01', label: '🎓 certificado' },
-        hint: 'Base de Python para automação: funções, exceptions, unit tests e POO com classes.',
-        official: { url: 'https://cs50.harvard.edu/python/', label: 'cs50.harvard.edu/python' } },
-      { id: 'cert-tau-playwright', name: 'TAU — Playwright Learning Path', short: 'TAU Playwright',
-        provider: 'Test Automation University (Applitools)', when: 'Nov 2026 · fim-de-semana de 14 e 15 nov',
-        cost: 'Grátis', priority: { tier: 1, label: '★★★ P1' },
-        credential: 'Certificado de conclusão por curso',
-        months: ['2026-11'],
-        hint: 'Reforça e formaliza o que já fizeste no PetClinic com Playwright + Python.',
-        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=playwright-path', label: 'Playwright path' } }
+        hint: 'Base de lógica e de Python para automação. Só depois de o acabares passas a JavaScript e TypeScript.',
+        official: { url: 'https://cs50.harvard.edu/python/', label: 'cs50.harvard.edu/python' } }
     ]
   },
   {
     id: 'planeadas', icon: '📚', title: 'Planeadas', color: 'blue',
     items: [
-      { id: 'cert-tau-python', name: 'TAU — Python Testing Path', short: 'TAU Python',
-        provider: 'Test Automation University (Applitools)', when: 'Fev 2027',
-        cost: 'Grátis', priority: { tier: 2, label: '★★ P2' },
-        credential: 'Certificado de conclusão por curso',
-        months: ['2027-02'],
-        hint: 'Testes com Python depois do CS50P: complementa a base de programação.',
-        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=python-testing-path', label: 'Python testing path' } },
-      { id: 'cert-tau-devops', name: 'TAU — DevOps Path', short: 'TAU DevOps',
-        provider: 'Test Automation University (Applitools)', when: 'Fev 2027',
-        cost: 'Grátis', priority: { tier: 2, label: '★★ P2' },
-        credential: 'Certificado de conclusão por curso',
-        months: ['2027-02'],
-        hint: 'Conceitos de CI/CD para testers, a juntar à prática com GitHub Actions.',
-        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=devops-path', label: 'DevOps path' } },
-      { id: 'cert-udemy-playwright', name: 'Playwright Python Automation Testing — From Zero to Expert', short: 'Udemy Playwright',
-        provider: 'Udemy · Rahul Shetty · 13,5h', when: 'Fev 2027',
+      { id: 'cert-js-ts', name: 'JavaScript — The Complete JavaScript Course 2025 (Jonas Schmedtmann)', short: 'Udemy JavaScript',
+        provider: 'Udemy · Jonas Schmedtmann · 71h', when: 'Fev → Abr 2027 · depois do CS50P',
         cost: '~12–14 € (promoção Udemy)', priority: { tier: 2, label: '★★ P2' },
         credential: 'Certificado de conclusão Udemy',
-        months: ['2027-02'],
-        hint: 'Aprofundamento depois do TAU Playwright.',
-        official: { url: 'https://www.udemy.com/courses/search/?q=Playwright+Python+Automation+Testing+From+Zero+to+Expert+Rahul+Shetty', label: 'Ver na Udemy' } },
-      { id: 'cert-katalon', name: 'Katalon Practitioner', short: 'Katalon',
-        provider: 'Katalon Academy', when: 'Mar 2027',
-        cost: 'Grátis', priority: { tier: 2, label: '★★ P2' },
-        credential: 'Badge + página de verificação (válido 2 anos)',
-        months: ['2027-03'],
-        hint: 'Sem exame: 50 test cases, 30 test objects, 10 test suites e 75 execuções no Katalon Studio (grátis).',
-        official: { url: 'https://academy.katalon.com/certifications/practitioner/', label: 'Katalon Academy' } },
+        months: ['2027-02', '2027-03', '2027-04'],
+        hint: 'O JavaScript principal, como o CS50P foi para o Python. São 71 horas: cerca de 7 a 8 semanas ao ritmo de 2 h por dia. O TypeScript começa-se com o Handbook e continua no curso de Playwright.',
+        official: { url: 'https://www.udemy.com/course/the-complete-javascript-course/', label: 'Ver na Udemy' },
+        resource: { url: 'https://www.typescriptlang.org/docs/handbook/intro.html', label: 'TypeScript Handbook' } },
+      { id: 'cert-udemy-playwright', name: 'Playwright JS/TS Automation Testing from Scratch & Framework', short: 'Udemy Playwright JS/TS',
+        provider: 'Udemy · Rahul Shetty · 27h40', when: 'Abr → Mai 2027',
+        cost: '~12–14 € (promoção Udemy)', priority: { tier: 2, label: '★★ P2' },
+        credential: 'Certificado de conclusão Udemy',
+        months: ['2027-04', '2027-05'],
+        hint: 'Ensina em JavaScript e acrescenta TypeScript. Inclui locators, API testing, POM, Cucumber BDD e CI com Jenkins e Docker, por isso adianta parte do BDD e do Jenkins. Os cursos de TypeScript dedicados não são necessários (são muito orientados para web).',
+        official: { url: 'https://www.udemy.com/course/playwright-tutorials-automation-testing/', label: 'Ver na Udemy' },
+        resource: { url: 'https://playwright.dev/docs/intro', label: 'Playwright Docs' } },
       { id: 'cert-blazemeter-jmeter', name: 'BlazeMeter University — Apache JMeter Intro', short: 'JMeter (BlazeMeter)',
-        provider: 'BlazeMeter University', when: 'Mar 2027',
+        provider: 'BlazeMeter University', when: 'Jun 2027',
         cost: 'Grátis', priority: { tier: 2, label: '★★ P2' },
         credential: 'Certificado após exame do curso (partilhável no LinkedIn)',
-        months: ['2027-03'],
-        hint: 'Primeiro contacto com performance testing. O JMeter Pro fica para depois.',
+        months: ['2027-06'],
+        hint: 'Primeiro contacto com performance testing (load testing é nice-to-have em vagas como a da Bloq.IT). O JMeter Pro fica para depois.',
         official: { url: 'https://www.blazemeter.com/university', label: 'BlazeMeter University' } },
       { id: 'cert-udemy-security', name: 'Learn SQL + Security (pen) testing from Scratch', short: 'Udemy SQL + Security',
-        provider: 'Udemy · Rahul Shetty · 13,5h', when: 'Abr 2027',
+        provider: 'Udemy · Rahul Shetty · 13,5h', when: 'Jun 2027',
         cost: '~12–14 € (promoção Udemy)', priority: { tier: 2, label: '★★ P2' },
         credential: 'Certificado de conclusão Udemy',
-        months: ['2027-04'],
+        months: ['2027-06'],
         hint: 'Testes de segurança na ótica de QA e reforço de SQL.',
         official: { url: 'https://www.udemy.com/courses/search/?q=Learn+SQL+Security+pen+testing+from+Scratch+Rahul+Shetty', label: 'Ver na Udemy' } },
       { id: 'cert-udemy-azure-devops', name: 'Azure DevOps Crash Course — Build CI/CD release pipelines', short: 'Udemy Azure DevOps',
-        provider: 'Udemy · Rahul Shetty · 7h', when: 'Abr 2027',
+        provider: 'Udemy · Rahul Shetty · 7h', when: 'Jul 2027',
         cost: '~12–14 € (promoção Udemy)', priority: { tier: 2, label: '★★ P2' },
         credential: 'Certificado de conclusão Udemy',
-        months: ['2027-04'],
+        months: ['2027-07'],
         hint: 'Boards, Repos e Pipelines: é isto que as vagas querem dizer com "Azure DevOps".',
         official: { url: 'https://www.udemy.com/courses/search/?q=Azure+Devops+Crash+Course+Build+CI+CD+release+pipelines+Rahul+Shetty', label: 'Ver na Udemy' } },
       { id: 'cert-gh-900', name: 'GitHub Foundations (GH-900)', short: 'GH-900',
-        provider: 'Microsoft Learn · GitHub', when: 'Estudo e exame: Mai 2027',
+        provider: 'Microsoft Learn · GitHub', when: 'Estudo e exame: Jul 2027',
         cost: 'Estudo grátis · Exame 76 €', priority: { tier: 2, label: '★★ P2' },
         credential: 'Certificação GitHub (válida 2 anos)',
-        months: ['2027-05'], milestone: { month: '2027-05', label: '🎯 exame' },
+        months: ['2027-07'], milestone: { month: '2027-07', label: '🎯 exame' },
         hint: 'Consolidar a teoria de GitHub (repositórios, branches, PRs, issues) para além da prática.',
         official: { url: 'https://learn.microsoft.com/pt-pt/credentials/certifications/github-foundations/', label: 'Certificação GH-900' },
         resource: { url: 'https://learn.microsoft.com/pt-pt/training/github/', label: 'Formação GitHub (grátis)' } }
@@ -824,35 +862,74 @@ const CERTIFICATIONS_DATA = [
   {
     id: 'futuras', icon: '⭐', title: 'Futuras', color: 'purple',
     items: [
+      { id: 'cert-cypress', name: 'Cypress — testes E2E', short: 'Cypress',
+        provider: 'Documentação oficial Cypress', when: 'Ago 2027',
+        cost: 'Grátis', priority: { tier: 3, label: '★ P3' },
+        credential: 'Sem certificado formal',
+        months: ['2027-08'],
+        hint: 'Playwright e Cypress aparecem lado a lado nas vagas. Depois de TypeScript e Playwright, o custo de aprender é baixo.',
+        official: { url: 'https://docs.cypress.io', label: 'Cypress Docs' } },
+      { id: 'cert-bdd', name: 'BDD — Gherkin e Cucumber', short: 'BDD',
+        provider: 'Cucumber · documentação oficial', when: 'Set 2027',
+        cost: 'Grátis', priority: { tier: 3, label: '★ P3' },
+        credential: 'Sem certificado formal',
+        months: ['2027-09'],
+        hint: 'Gherkin (Given / When / Then) serve Agile e QA manual. Depois, automatizar os cenários com Cucumber ou playwright-bdd.',
+        official: { url: 'https://cucumber.io/docs/gherkin/', label: 'Gherkin Reference' } },
+      { id: 'cert-tau-devops', name: 'TAU — DevOps Path', short: 'TAU DevOps',
+        provider: 'Test Automation University (Applitools)', when: 'Out 2027',
+        cost: 'Grátis', priority: { tier: 3, label: '★ P3' },
+        credential: 'Certificado de conclusão por curso',
+        months: ['2027-10'],
+        hint: 'Conceitos de CI/CD e Docker para testers, a juntar à prática com GitHub Actions.',
+        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=devops-path', label: 'DevOps path' } },
+      { id: 'cert-tau-python', name: 'TAU — Python Testing Path', short: 'TAU Python',
+        provider: 'Test Automation University (Applitools)', when: 'Nov 2027',
+        cost: 'Grátis', priority: { tier: 3, label: '★ P3' },
+        credential: 'Certificado de conclusão por curso',
+        months: ['2027-11'],
+        hint: 'Python como segunda stack de automação, depois de dominares TypeScript.',
+        official: { url: 'https://testautomationu.applitools.com/learningpaths.html?id=python-testing-path', label: 'Python testing path' } },
       { id: 'cert-udemy-devops', name: 'DevOps Fundamentals — CI/CD with AWS + Docker + Ansible + Jenkins', short: 'Udemy DevOps (Jenkins)',
-        provider: 'Udemy · Rahul Shetty · 9h', when: 'Jun → Jul 2027',
+        provider: 'Udemy · Rahul Shetty · 9h', when: 'Out 2027',
         cost: '~12–14 € (promoção Udemy)', priority: { tier: 3, label: '★ P3' },
         credential: 'Certificado de conclusão Udemy',
-        months: ['2027-06', '2027-07'],
-        hint: 'Jenkins aparece nas vagas PT e o Docker reforça o PetClinic. AWS e Ansible são mais DevOps do que QA.',
+        months: ['2027-10'],
+        hint: 'Jenkins aparece nas vagas PT e o Docker reforça a prática. AWS e Ansible são mais DevOps do que QA.',
         official: { url: 'https://www.udemy.com/courses/search/?q=Devops+Fundamentals+CI+CD+AWS+Docker+Ansible+Jenkins+Rahul+Shetty', label: 'Ver na Udemy' } },
       { id: 'cert-gh-200', name: 'GitHub Actions (GH-200)', short: 'GH-200',
-        provider: 'Microsoft Learn · GitHub · nível intermédio', when: 'Estudo: Jun → Jul 2027 · Exame: 2.º sem. 2027',
+        provider: 'Microsoft Learn · GitHub · nível intermédio', when: 'Estudo: Nov 2027 · Exame: Dez 2027',
         cost: 'Estudo grátis · Exame 76 €', priority: { tier: 3, label: '★ P3' },
         credential: 'Certificação GitHub (válida 2 anos)',
-        months: ['2027-06', '2027-07', '2027-H2'], milestone: { month: '2027-H2', label: '🎯 exame' },
-        hint: 'Formaliza o que já fazes com pipelines no PetClinic. Exame disponível em português (Brasil).',
+        months: ['2027-11', '2027-12'], milestone: { month: '2027-12', label: '🎯 exame' },
+        hint: 'Formaliza o que já fazes com pipelines. Exame disponível em português (Brasil).',
         official: { url: 'https://learn.microsoft.com/pt-pt/credentials/certifications/github-actions/', label: 'Certificação GH-200' },
         resource: { url: 'https://learn.microsoft.com/pt-pt/training/github/', label: 'Formação GitHub (grátis)' } },
-      { id: 'cert-fcc-python', name: 'freeCodeCamp — Python Certification', short: 'freeCodeCamp Python',
-        provider: 'freeCodeCamp', when: '2.º sem. 2027',
+      { id: 'cert-katalon', name: 'Katalon Practitioner', short: 'Katalon (opcional)',
+        provider: 'Katalon Academy · opcional', when: 'Dez 2027 (opcional)',
         cost: 'Grátis', priority: { tier: 3, label: '★ P3' },
-        credential: 'Certificação verificada freeCodeCamp (5 projetos + exame)',
-        months: ['2027-H2'],
-        hint: 'Continuação do CS50P: POO, estruturas de dados e algoritmos, úteis em entrevistas técnicas.',
-        official: { url: 'https://www.freecodecamp.org/learn/python-v9/', label: 'freeCodeCamp Python' } },
+        credential: 'Badge + página de verificação (válido 2 anos)',
+        months: ['2027-12'],
+        hint: 'Low-code e sem exame, mas exige 50 test cases, 30 test objects, 10 test suites e 75 execuções. Só se as vagas o pedirem.',
+        official: { url: 'https://academy.katalon.com/certifications/practitioner/', label: 'Katalon Academy' } },
       { id: 'cert-az-900', name: 'Azure Fundamentals (AZ-900)', short: 'AZ-900 (opcional)',
-        provider: 'Microsoft Learn · opcional', when: '2.º sem. 2027 (opcional)',
-        cost: 'Estudo grátis · Exame 76 €', priority: { tier: 3, label: '★ P3' },
+        provider: 'Microsoft Learn · opcional', when: '2028 (opcional)',
+        cost: 'Estudo grátis · Exame 76 €', priority: { tier: 4, label: '☆ P4' },
         credential: 'Certificação Microsoft',
-        months: ['2027-H2'],
         hint: 'É sobre a cloud Azure, não Azure DevOps. Só pagar o exame se as vagas o pedirem ou a empresa pagar.',
-        official: { url: 'https://learn.microsoft.com/pt-pt/credentials/certifications/azure-fundamentals/', label: 'Certificação AZ-900' } }
+        official: { url: 'https://learn.microsoft.com/pt-pt/credentials/certifications/azure-fundamentals/', label: 'Certificação AZ-900' } },
+      { id: 'cert-fcc-js', name: 'freeCodeCamp — JavaScript Certification', short: 'freeCodeCamp JS',
+        provider: 'freeCodeCamp', when: '2028 (opcional)',
+        cost: 'Grátis', priority: { tier: 4, label: '☆ P4' },
+        credential: 'Certificação verificada freeCodeCamp (5 projetos + exame)',
+        hint: 'Aprofundamento depois do curso do Jonas: aulas, workshops, labs e projetos. Exige centenas de horas, por isso fica para 2028.',
+        official: { url: 'https://www.freecodecamp.org/learn/javascript-v9/', label: 'freeCodeCamp JavaScript' } },
+      { id: 'cert-fcc-python', name: 'freeCodeCamp — Python Certification', short: 'freeCodeCamp Python',
+        provider: 'freeCodeCamp', when: '2028 (opcional)',
+        cost: 'Grátis', priority: { tier: 4, label: '☆ P4' },
+        credential: 'Certificação verificada freeCodeCamp (5 projetos + exame)',
+        hint: 'Continuação do CS50P: POO, estruturas de dados e algoritmos, úteis em entrevistas técnicas.',
+        official: { url: 'https://www.freecodecamp.org/learn/python-v9/', label: 'freeCodeCamp Python' } }
     ]
   }
 ];
@@ -868,7 +945,11 @@ const CERT_TIMELINE_MONTHS = [
   { key: '2027-05', label: 'Mai 2027' },
   { key: '2027-06', label: 'Jun 2027' },
   { key: '2027-07', label: 'Jul 2027' },
-  { key: '2027-H2', label: '2.º sem. 2027' }
+  { key: '2027-08', label: 'Ago 2027' },
+  { key: '2027-09', label: 'Set 2027' },
+  { key: '2027-10', label: 'Out 2027' },
+  { key: '2027-11', label: 'Nov 2027' },
+  { key: '2027-12', label: 'Dez 2027' }
 ];
 
 function currentMonthKey() {
@@ -1076,28 +1157,28 @@ const LEARNING_HUB_DATA = [
         priority: { tier: 1, label: '★★★ P1' } },
       { name: 'Test Automation University', url: 'https://testautomationu.applitools.com/', tag: 'Cert. grátis',
         desc: 'Cursos gratuitos de automação (Playwright, Python, DevOps, API testing), com certificado por curso.',
-        objetivo: 'Playwright path (Dez–Jan), depois os paths de Python e DevOps (Fev 2027).',
-        priority: { tier: 1, label: '★★★ P1' } },
+        objetivo: 'Playwright path (concluído em nov), depois os paths de DevOps (Out 2027) e Python (Nov 2027).',
+        priority: { tier: 3, label: '★ P3' } },
       { name: 'Udemy', url: 'https://www.udemy.com/', tag: 'Pago · ~12–14 € em promoção',
-        desc: 'Cursos do plano: ISTQB (Tarek Roshdy) e, do Rahul Shetty, Playwright, SQL + Security, Azure DevOps e DevOps.',
-        objetivo: 'Comprar só em promoção e um de cada vez, conforme a timeline das Certifications.',
+        desc: 'Cursos do plano: ISTQB (Tarek Roshdy), JavaScript (Jonas Schmedtmann) e, do Rahul Shetty, Playwright JS/TS, SQL + Security, Azure DevOps e DevOps.',
+        objetivo: 'Comprar só em promoção e um de cada vez, conforme a timeline do Training Plan.',
         priority: { tier: 1, label: '★★★ P1' } },
       { name: 'Katalon Academy', url: 'https://academy.katalon.com/', tag: 'Cert. grátis',
         desc: 'Cursos e a certificação Katalon Practitioner, obtida por atividade no Katalon Studio.',
-        objetivo: 'Katalon Practitioner (Mar 2027).',
-        priority: { tier: 2, label: '★★ P2' } },
+        objetivo: 'Katalon Practitioner (opcional, Dez 2027).',
+        priority: { tier: 3, label: '★ P3' } },
       { name: 'BlazeMeter University', url: 'https://www.blazemeter.com/university', tag: 'Cert. grátis',
         desc: 'Cursos gratuitos de performance testing: Apache JMeter Intro e Pro.',
-        objetivo: 'JMeter Intro (Mar 2027).',
+        objetivo: 'JMeter Intro (Jun 2027).',
         priority: { tier: 2, label: '★★ P2' } },
       { name: 'Microsoft Learn', url: 'https://learn.microsoft.com/pt-pt/training/github/', tag: 'Grátis · exames 76 €',
         desc: 'Formação gratuita de GitHub (GH-900, GH-200), Azure DevOps e Azure Fundamentals.',
-        objetivo: 'GitHub Foundations (GH-900) em maio de 2027.',
+        objetivo: 'GitHub Foundations (GH-900) em julho de 2027.',
         priority: { tier: 2, label: '★★ P2' } },
       { name: 'freeCodeCamp', url: 'https://www.freecodecamp.org/learn/python-v9/', tag: 'Cert. grátis',
-        desc: 'Python Certification: POO, estruturas de dados e algoritmos, com 5 projetos e exame.',
-        objetivo: 'Continuação do CS50P (2.º semestre de 2027).',
-        priority: { tier: 3, label: '★ P3' } },
+        desc: 'Certificações de Python e de JavaScript, com aulas, workshops, labs, 5 projetos e exame.',
+        objetivo: 'Aprofundar Python (depois do CS50P) e JavaScript (depois do curso do Jonas), opcional em 2028.',
+        priority: { tier: 4, label: '☆ P4' } },
       { name: 'Tutorialspoint — Software Quality', url: 'https://www.tutorialspoint.com/software_quality_tutorials.htm', tag: 'Grátis · consulta',
         desc: '47 tutoriais de qualidade de software: TestLink, QC, SoapUI, Bugzilla, Selenium, Cypress, Jenkins, Cucumber, Robot Framework, segurança e mobile.',
         objetivo: 'Introdução rápida a uma ferramenta que aparece numa vaga e que ainda não conheces.',
@@ -1163,7 +1244,7 @@ const LEARNING_HUB_DATA = [
     items: [
       { name: 'SQLZoo', url: 'https://sqlzoo.net/wiki/SQL_Tutorial', tag: 'Grátis',
         desc: 'Exercícios interativos no browser, sem instalação.',
-        objetivo: 'JOINs complexos, subqueries e agregações (Abr 2027, com o curso de SQL).',
+        objetivo: 'JOINs complexos, subqueries e agregações (Jun 2027, com o curso de SQL).',
         priority: { tier: 2, label: '★★ P2' } },
       { name: 'HackerRank SQL', url: 'https://www.hackerrank.com/domains/sql', tag: 'Grátis',
         desc: 'Desafios de SQL com dificuldade crescente.',
@@ -1180,12 +1261,28 @@ const LEARNING_HUB_DATA = [
     ]
   },
   {
-    id: 'python-auto', icon: '🤖', title: 'Praticar Python & Automação',
+    id: 'python-auto', icon: '🤖', title: 'Praticar Automação (Python e TypeScript)',
     items: [
       { name: 'Playwright Docs (Python)', url: 'https://playwright.dev/python/', tag: 'Grátis',
         desc: 'Documentação oficial: locators, auto-waiting, fixtures e trace viewer.',
         objetivo: 'Organização, reutilização e estrutura dos testes (POM, fixtures, parametrização).',
         priority: { tier: 1, label: '★★★ P1' } },
+      { name: 'TypeScript Handbook', url: 'https://www.typescriptlang.org/docs/handbook/intro.html', tag: 'Grátis',
+        desc: 'Documentação oficial do TypeScript: tipos, interfaces, módulos e configuração.',
+        objetivo: 'Fundamentos de TypeScript, a par do curso de JavaScript (Fev → Abr 2027).',
+        priority: { tier: 2, label: '★★ P2' } },
+      { name: 'Playwright Docs (TypeScript)', url: 'https://playwright.dev/docs/intro', tag: 'Grátis',
+        desc: 'Documentação oficial do Playwright para TypeScript e JavaScript: locators, fixtures, API testing e CI.',
+        objetivo: 'Repositório novo de Playwright com TypeScript (Abr → Mai 2027).',
+        priority: { tier: 2, label: '★★ P2' } },
+      { name: 'Cypress Docs', url: 'https://docs.cypress.io', tag: 'Grátis',
+        desc: 'Documentação oficial do Cypress: primeiros testes, seletores, custom commands e CI.',
+        objetivo: 'Cypress E2E (Ago 2027).',
+        priority: { tier: 3, label: '★ P3' } },
+      { name: 'Cucumber — Gherkin', url: 'https://cucumber.io/docs/gherkin/', tag: 'Grátis',
+        desc: 'Referência oficial do Gherkin (Given / When / Then) e do Cucumber.',
+        objetivo: 'Escrever cenários BDD (Set 2027) e depois automatizá-los.',
+        priority: { tier: 3, label: '★ P3' } },
       { name: 'The Internet (Herokuapp)', url: 'https://the-internet.herokuapp.com/', tag: 'Grátis',
         desc: 'Challenges de automação: login, alerts, drag-and-drop, iframes, shadow DOM.',
         objetivo: 'Esperas, locators e debugging em cenários variados.',
@@ -1196,16 +1293,16 @@ const LEARNING_HUB_DATA = [
         priority: { tier: 1, label: '★★★ P1' } },
       { name: 'Automation Exercise', url: 'https://www.automationexercise.com/', tag: 'Grátis',
         desc: 'Loja online para automação com lista de test cases e de APIs prontos a usar.',
-        objetivo: 'Projeto Playwright novo para o portfolio, com UI e API.',
+        objetivo: 'Projeto Playwright com TypeScript para o portfolio, com UI e API (Abr → Mai 2027).',
         priority: { tier: 2, label: '★★ P2' } },
       { name: 'Practice Test Automation', url: 'https://practicetestautomation.com/practice/', tag: 'Grátis',
         desc: 'Páginas de prática com cenários guiados (login, exceções, tabelas).',
-        objetivo: 'Exercícios curtos de automação entre módulos do TAU.',
+        objetivo: 'Exercícios curtos de automação entre módulos de estudo.',
         priority: { tier: 2, label: '★★ P2' } },
       { name: 'Exercism (Python)', url: 'https://exercism.org/tracks/python', tag: 'Grátis',
         desc: 'Exercícios de Python com feedback de mentores voluntários.',
         objetivo: 'Praticar o que aprendes no CS50P.',
-        priority: { tier: 2, label: '★★ P2' } },
+        priority: { tier: 1, label: '★★★ P1' } },
       { name: 'Codewars', url: 'https://www.codewars.com/', tag: 'Grátis',
         desc: 'Desafios curtos (kata) de lógica em várias linguagens.',
         objetivo: 'Manter a lógica de programação em dia.',
@@ -1216,6 +1313,9 @@ const LEARNING_HUB_DATA = [
     // Emprego: sem prioridades — são canais a usar em paralelo
     id: 'emprego', icon: '💼', title: 'Emprego',
     items: [
+      { name: 'Tracker de Candidaturas', url: 'https://docs.google.com/spreadsheets/d/1CPKxxleHZq8KAqDd3qOivWGPxBGi1W4qZQZhaKneHo4/edit?usp=sharing', tag: 'Google Sheets',
+        desc: 'O registo de todas as candidaturas: data, empresa, cargo, estado e resposta.',
+        objetivo: 'Registar cada candidatura e acompanhar respostas e entrevistas.' },
       { name: 'LinkedIn Jobs', url: 'https://www.linkedin.com/jobs/', tag: 'Grátis',
         desc: 'A rede mais usada para recrutamento tech em Portugal.',
         objetivo: 'Candidaturas, alertas de vagas e networking com recrutadores e QAs.' },
@@ -1280,12 +1380,20 @@ const SKILLS_MATRIX_DATA = [
   { id: 'sm-istqb', name: 'ISTQB (teoria de testes)', objetivo: 4,
     items: ['istqb-cap1', 'istqb-cap2', 'istqb-cap3', 'istqb-cap4', 'istqb-cap5', 'istqb-cap6',
             'istqb-simulados', 'cert-istqb'] },
-  { id: 'sm-playwright', name: 'Playwright', objetivo: 4,
+  { id: 'sm-playwright', name: 'Playwright (organização e estrutura)', objetivo: 4,
     items: ['pw-organizacao', 'pw-codigo-limpo', 'pw-reutilizacao', 'pw-estrutura', 'pw-framework', 'pw-debugging',
-            'pw-esperas', 'pw-fixtures', 'pw-parametrizacao', 'pw-logs', 'tau-playwright', 'udemy-playwright'] },
+            'pw-esperas', 'pw-fixtures', 'pw-parametrizacao', 'pw-logs', 'tau-playwright'] },
   { id: 'sm-python', name: 'Python', objetivo: 3,
-    items: ['py-funcoes', 'py-condicionais', 'py-exceptions', 'py-modulos', 'py-unit-tests', 'py-ficheiros',
+    items: ['py-funcoes', 'py-condicionais', 'py-loops', 'py-exceptions', 'py-modulos', 'py-unit-tests', 'py-ficheiros',
             'py-regex', 'py-classes', 'py-list-comp', 'cs50p-cert', 'tau-python', 'fcc-python'] },
+  { id: 'sm-js-ts', name: 'JavaScript & TypeScript', objetivo: 3,
+    items: ['js-jonas', 'lang-javascript', 'js-async', 'lang-typescript', 'ts-modules', 'ts-tsconfig', 'fcc-javascript'] },
+  { id: 'sm-playwright-ts', name: 'Playwright com TypeScript', objetivo: 3,
+    items: ['pwts-setup', 'pwts-locators', 'pwts-pom', 'pwts-api', 'pwts-ci', 'pwts-repo', 'udemy-playwright'] },
+  { id: 'sm-cypress', name: 'Cypress', objetivo: 2,
+    items: ['cy-basics', 'cy-selectors', 'auto-cypress', 'cy-commands', 'cy-ci'] },
+  { id: 'sm-bdd', name: 'BDD (Gherkin & Cucumber)', objetivo: 2,
+    items: ['bdd-gherkin', 'bdd-scenarios', 'auto-bdd', 'bdd-reports'] },
   { id: 'sm-apis', name: 'APIs (Postman)', objetivo: 3,
     items: ['api-status', 'api-schema', 'api-auth', 'api-tokens', 'api-variables', 'api-collections', 'api-newman', 'api-postman-auto'] },
   { id: 'sm-sql', name: 'SQL', objetivo: 3,
@@ -1298,27 +1406,57 @@ const SKILLS_MATRIX_DATA = [
   { id: 'sm-agile', name: 'Agile', objetivo: 3,
     items: ['agile-scrum', 'agile-kanban', 'agile-ceremonies', 'agile-refinement', 'agile-sprint-planning', 'agile-retro'] },
   { id: 'sm-cicd', name: 'CI/CD', objetivo: 3,
-    items: ['cicd-github-actions', 'tau-devops', 'cicd-azure-devops', 'cicd-jenkins', 'cert-gh-200', 'cicd-gitlab', 'cicd-bitbucket'] },
-  { id: 'sm-docker', name: 'Docker', objetivo: 2,
-    items: ['docker-basics', 'docker-containers', 'docker-images', 'docker-compose', 'docker-volumes', 'docker-networks',
-            'docker-env', 'docker-tests', 'docker-ci', 'docker-debug'] },
+    items: ['cicd-github-actions', 'cicd-azure-devops', 'tau-devops', 'cicd-jenkins', 'cert-gh-200', 'cicd-gitlab', 'cicd-bitbucket'] },
   { id: 'sm-performance', name: 'Performance (JMeter / k6)', objetivo: 2,
     items: ['perf-concepts', 'perf-metrics', 'perf-scripts', 'perf-reports', 'lp-jmeter', 'lp-performance'] },
   { id: 'sm-security', name: 'Testes de Segurança', objetivo: 1,
     items: ['sec-owasp', 'sec-auth', 'sec-input', 'sec-api', 'lp-security'] },
-  { id: 'sm-cypress', name: 'Cypress & JavaScript', objetivo: 2,
-    items: ['lang-javascript', 'auto-cypress', 'cy-commands', 'cy-ci'] },
+  { id: 'sm-docker', name: 'Docker', objetivo: 2,
+    items: ['docker-basics', 'docker-containers', 'docker-images', 'docker-compose', 'docker-volumes', 'docker-networks',
+            'docker-env', 'docker-tests', 'docker-ci', 'docker-debug'] },
   { id: 'sm-cloud', name: 'Cloud (Azure)', objetivo: 1,
     items: ['cloud-concepts', 'cloud-azure', 'cloud-envs', 'lp-cloud'] },
   { id: 'sm-mobile', name: 'Mobile (Appium)', objetivo: 1,
-    items: ['mob-manual', 'mob-emulators', 'auto-mobile', 'mob-gestures'] }
+    items: ['mob-manual', 'mob-emulators', 'auto-mobile', 'mob-gestures'] },
+  { id: 'sm-languages', name: 'Java & C#', objetivo: 1,
+    items: ['lang-java', 'lang-csharp'] },
+  { id: 'sm-other-tools', name: 'Outras ferramentas (Katalon, Robot, IA)', objetivo: 1,
+    items: ['cert-katalon', 'auto-robot', 'lp-ai-qa'] }
 ];
 
+// Índice id → { item, p } com a prioridade onde cada item vive no Career Tracker
+function trackerIndex() {
+  const idx = {};
+  CAREER_TRACKER_DATA.forEach(p => flattenPriorityItems(p).forEach(it => { idx[it.id] = { item: it, p: p.id }; }));
+  return idx;
+}
+
+// Avisa na consola se algum item ficar órfão, duplicado ou inexistente
+function validateSkillsMatrix() {
+  const idx = trackerIndex();
+  const seen = {};
+  SKILLS_MATRIX_DATA.forEach(s => s.items.forEach(id => {
+    if (!idx[id]) console.warn('[Skills Matrix] "' + s.name + '" usa um item que não existe no Career Tracker: ' + id);
+    if (seen[id]) console.warn('[Skills Matrix] item em duas competências: ' + id + ' (' + seen[id] + ' e ' + s.name + ')');
+    seen[id] = s.name;
+  }));
+  Object.keys(idx).forEach(id => {
+    if (!seen[id]) console.warn('[Skills Matrix] item do Career Tracker sem competência: ' + id);
+  });
+}
+
 function computeMatrixSkill(skill, trackerState) {
-  const all = CAREER_TRACKER_DATA.flatMap(flattenPriorityItems);
-  const items = skill.items.map(id => all.find(it => it.id === id)).filter(Boolean);
-  const total = items.length;
-  const done = items.filter(it => isSkillDone(it, trackerState)).length;
+  const idx = trackerIndex();
+  const entries = skill.items.map(id => idx[id]).filter(Boolean);
+  const total = entries.length;
+  const byPriority = {};
+  let done = 0;
+  entries.forEach(e => {
+    const isDone = isSkillDone(e.item, trackerState);
+    const b = byPriority[e.p] || (byPriority[e.p] = { done: 0, total: 0 });
+    b.total++;
+    if (isDone) { b.done++; done++; }
+  });
   const MAX = SKILL_LEVELS.length - 1;
   const level = total ? Math.floor((done / total) * MAX) : 0;
   // Quantos itens faltam para chegar ao patamar seguinte
@@ -1327,7 +1465,7 @@ function computeMatrixSkill(skill, trackerState) {
     const needed = Math.ceil(((level + 1) / MAX) * total);
     toNext = Math.max(1, needed - done);
   }
-  return { done, total, level, toNext };
+  return { done, total, level, toNext, byPriority };
 }
 
 function renderMatrixRow(skill, trackerState) {
@@ -1350,6 +1488,13 @@ function renderMatrixRow(skill, trackerState) {
     ? '🏆 Domínio'
     : (r.toNext === 1 ? 'Falta 1 para ' : 'Faltam ' + r.toNext + ' para ') + SKILL_LEVELS[r.level + 1];
 
+  // Divisão por prioridade: os números batem sempre certo com os blocos do Career Tracker
+  const breakdown = Object.keys(r.byPriority).sort().map(k => {
+    const n = k.slice(1);
+    const b = r.byPriority[k];
+    return '<span class="matrix-prio"><span class="pri-' + n + '">P' + n + '</span> ' + b.done + '/' + b.total + '</span>';
+  }).join('');
+
   return '<div class="cert-card matrix-row' + tone + '">'
     + '<div class="matrix-row-top">'
     +   '<span class="matrix-skill-name">' + escapeHtml(skill.name) + '</span>'
@@ -1360,6 +1505,7 @@ function renderMatrixRow(skill, trackerState) {
     +   '<span class="matrix-level-label' + (hasProgress ? '' : ' unset') + '">' + SKILL_LEVELS[r.level] + '</span>'
     + '</div>'
     + '<div class="matrix-meta"><span>' + r.done + '/' + r.total + ' no Career Tracker' + goal + '</span><span>' + next + '</span></div>'
+    + '<div class="matrix-breakdown">' + breakdown + '</div>'
     + '</div>';
 }
 
@@ -1371,6 +1517,7 @@ function renderSkillsMatrix() {
 }
 
 function initSkillsMatrix() {
+  validateSkillsMatrix();
   renderSkillsMatrix();
 }
 
